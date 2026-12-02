@@ -1,8 +1,8 @@
 {
-  "pipelineId": "6f185b68-a9e7-476b-b3d6-a8c498935a37",
+  "pipelineId": "c3ec7ea0-768d-45c6-9bca-a6aa13e894b8",
   "name": "Scoring — Auto Approve",
-  "createdAt": 1796199302663,
-  "modifiedAt": 1796199302663,
+  "createdAt": 1796099961861,
+  "modifiedAt": 1796099961861,
   "isPattern": false,
   "blocks": [
     {
@@ -42,10 +42,10 @@
       "config": {
         "messageFormat": "MQSTR",
         "replyToQueueManager": "",
-        "retryCount": 3124,
+        "retryCount": 3,
         "channel": "SYSTEM.DEF.SVRCONN",
         "errorQueue": "ERROR.QUEUE",
-        "messageId": "123142",
+        "messageId": "",
         "replyToQueue": "",
         "queueNameField": "",
         "priority": 4,
@@ -56,8 +56,8 @@
         "transportType": "MQCNO_CLIENT",
         "expiration": 0,
         "correlationId": "123",
-        "retryInterval": 10000124,
-        "targetQueue": "1",
+        "retryInterval": 10000,
+        "targetQueue": "Q.ESB.CRM.STATUS.ACK",
         "connectionName": "localhost(1414)",
         "persistent": true
       },
@@ -75,16 +75,16 @@
         "xpathExpression": "",
         "preserveOriginal": true,
         "stopOnFirstMatch": true,
-        "defaultRoute": "",
+        "defaultRoute": "b05",
         "continueProcessing": false,
         "priority": true,
         "errorRoute": "",
         "matchAll": false,
-        "elseTarget": "",
+        "elseTarget": "b05",
         "copyHeaders": true,
         "useXPath": false,
         "routeHeader": "ROUTE_DESTINATION",
-        "conditions": "123123"
+        "conditions": "source \u003d\u003d \u0027KYC\u0027 -\u003e b05; source \u003d\u003d \u0027BKI\u0027 -\u003e b06; source \u003d\u003d \u0027AF\u0027 -\u003e b07"
       },
       "exposedConfig": {},
       "exposed": []
@@ -117,7 +117,7 @@
         "retryCount": 3,
         "useSOAPHeaders": true,
         "portName": "",
-        "soapAction": "",
+        "soapAction": "http://bki/ws/getReport",
         "serviceName": "",
         "encoding": "UTF-8",
         "timeout": 30000,
@@ -169,7 +169,12 @@
       "title": "Сбор KYC+БКИ+AF",
       "x": 1260.0,
       "y": 280.0,
-      "config": {},
+      "config": {
+        "timeoutMs": 60000,
+        "strategy": "ALL",
+        "aggregateFormat": "JSON",
+        "failOnError": false
+      },
       "exposedConfig": {},
       "exposed": []
     },
@@ -241,12 +246,12 @@
       "y": 280.0,
       "config": {
         "messageFormat": "MQSTR",
-        "replyToQueueManager": "124",
+        "replyToQueueManager": "QMGR1",
         "retryCount": 3,
         "channel": "SYSTEM.DEF.SVRCONN",
         "errorQueue": "ERROR.QUEUE",
         "messageId": "",
-        "replyToQueue": "123",
+        "replyToQueue": "Q.DECISION.ESB.RESPONSE",
         "queueNameField": "",
         "priority": 4,
         "discardOnError": false,
@@ -257,7 +262,7 @@
         "expiration": 0,
         "correlationId": "",
         "retryInterval": 10000,
-        "targetQueue": "123",
+        "targetQueue": "Q.ESB.DECISION.REQUEST",
         "connectionName": "localhost(1414)",
         "persistent": true
       },
@@ -283,7 +288,7 @@
         "failIfQuiescing": true,
         "ccsid": 1208,
         "transactionType": "local",
-        "queueName": "Q.DECISION.ESB.RESPONSE 123",
+        "queueName": "Q.DECISION.ESB.RESPONSE",
         "queueManager": "QMGR1",
         "rollbackOnError": true,
         "transportType": "MQCNO_CLIENT",
@@ -312,6 +317,9 @@
       "config": {
         "retryDelay": 1000,
         "includeMetadata": false,
+        "headers": {
+          "X-Service": "pricing"
+        },
         "method": "POST",
         "retryCount": 3,
         "contentType": "application/json",
@@ -338,7 +346,7 @@
       "type": "KAFKA_STREAMS",
       "title": "📨 Kafka Streams: 124124",
       "x": 3420.6666666666665,
-      "y": 400.0,
+      "y": 398.66666666666663,
       "config": {
         "maxInFlightPerConnection": 5,
         "producerPartitioner": "",
@@ -364,7 +372,7 @@
         "aggregationField": "",
         "errorHandler": "THROW",
         "keyDeserializer": "STRING",
-        "applicationId": "124",
+        "applicationId": "scoring-audit-app",
         "producerInterceptors": "[]",
         "transformFunction": "",
         "stateStoreName": "",
@@ -405,8 +413,8 @@
         "metricsConfig": "{}",
         "preserveOriginal": false,
         "compressionType": "NONE",
-        "inputTopic": "124124",
-        "outputTopic": "",
+        "inputTopic": "audit.scoring",
+        "outputTopic": "audit.scoring.processed",
         "retentionBytes": -1,
         "statestorePrefix": "",
         "errorsField": "errors",
@@ -459,7 +467,7 @@
   ],
   "connections": [
     {
-      "id": "9fa337ee-f92c-45f7-9ca6-416f68f5fee3",
+      "id": "364eca5f-b3ba-4cd3-ae0b-79046d6ce2ca",
       "source": "b01",
       "target": "b02",
       "sourceTerminal": "OUT",
@@ -469,7 +477,7 @@
       "debugY": 0.0
     },
     {
-      "id": "eb3b70dc-8c09-4fe7-99e0-fc5dc59dd5d8",
+      "id": "9c2a29f5-d7a0-429e-baa1-99b619d03959",
       "source": "b02",
       "target": "b03",
       "sourceTerminal": "OUT",
@@ -479,7 +487,7 @@
       "debugY": 0.0
     },
     {
-      "id": "5d6fdd4f-3ebb-4284-a3ea-31dc178b31d7",
+      "id": "64cbb838-46f3-4daa-a26f-6192dad804a7",
       "source": "b02",
       "target": "b04",
       "sourceTerminal": "OUT",
@@ -489,7 +497,7 @@
       "debugY": 0.0
     },
     {
-      "id": "4aedd1a0-feda-4343-81bd-763cf32b31d2",
+      "id": "fe0f9866-87c3-402b-bc54-27b67a92a9c0",
       "source": "b04",
       "target": "b05",
       "sourceTerminal": "MATCH",
@@ -499,7 +507,7 @@
       "debugY": 0.0
     },
     {
-      "id": "ba72e892-352e-492d-9ee0-b1f5e9c97ad1",
+      "id": "271a2447-f6a1-4c84-84cd-98efeb06acf1",
       "source": "b04",
       "target": "b06",
       "sourceTerminal": "MATCH",
@@ -509,7 +517,7 @@
       "debugY": 0.0
     },
     {
-      "id": "41d6be88-14d5-44cd-8f06-0ad51a3c50f2",
+      "id": "ae72f5af-b8ad-4023-af08-811f1f189dcb",
       "source": "b04",
       "target": "b07",
       "sourceTerminal": "MATCH",
@@ -519,7 +527,7 @@
       "debugY": 0.0
     },
     {
-      "id": "18063bac-1605-4688-8b0a-fd9208c52dd5",
+      "id": "7285a71c-a61c-4319-9ac4-175a0f457b90",
       "source": "b07",
       "target": "b08",
       "sourceTerminal": "OUT",
@@ -529,7 +537,7 @@
       "debugY": 0.0
     },
     {
-      "id": "878d242f-d1df-4ed3-9399-18ea0558037d",
+      "id": "a5560992-233a-46b7-9cb1-f224831643a2",
       "source": "b05",
       "target": "b09",
       "sourceTerminal": "RESPONSE",
@@ -539,7 +547,7 @@
       "debugY": 0.0
     },
     {
-      "id": "78ccf1ff-3d6b-47b3-ae42-93d495751ad4",
+      "id": "5c3a0971-a4a1-4ccc-bb95-78431b28d682",
       "source": "b06",
       "target": "b09",
       "sourceTerminal": "RESPONSE",
@@ -549,7 +557,7 @@
       "debugY": 0.0
     },
     {
-      "id": "8720f87d-fae4-47c3-a70b-f471e90669d7",
+      "id": "32a5419a-ef5c-495c-a5d8-87af9a57d3e8",
       "source": "b08",
       "target": "b09",
       "sourceTerminal": "OUT",
@@ -559,7 +567,7 @@
       "debugY": 0.0
     },
     {
-      "id": "d2d25413-8b35-44c3-8463-dbd08850932c",
+      "id": "722d8916-c864-46e3-a6e4-d71251b83dd5",
       "source": "b09",
       "target": "b10",
       "sourceTerminal": "COMPLETE",
@@ -569,7 +577,7 @@
       "debugY": 0.0
     },
     {
-      "id": "ab9beba1-ff97-43d7-9d54-72ae338f9646",
+      "id": "14ff603d-9af3-45c4-83da-72194ec15bf0",
       "source": "b10",
       "target": "b11",
       "sourceTerminal": "RESPONSE",
@@ -579,7 +587,7 @@
       "debugY": 0.0
     },
     {
-      "id": "7dbb1345-ecf5-4755-b68a-a7b19d90e4da",
+      "id": "a919145a-98e7-425e-842f-72bb60b6a8e6",
       "source": "b11",
       "target": "b12",
       "sourceTerminal": "OUT",
@@ -589,7 +597,7 @@
       "debugY": 0.0
     },
     {
-      "id": "e8804994-e79a-4780-bd0c-8e7368ea032d",
+      "id": "aab06a10-e431-4d23-8eb5-e2ed574cc908",
       "source": "b12",
       "target": "b13",
       "sourceTerminal": "OUT",
@@ -599,7 +607,7 @@
       "debugY": 0.0
     },
     {
-      "id": "e8257b95-45fc-40f6-86f0-3de22fa3cf15",
+      "id": "97b25ede-c619-4e5b-a00d-fb0939665767",
       "source": "b13",
       "target": "b14",
       "sourceTerminal": "OUT",
@@ -609,7 +617,7 @@
       "debugY": 0.0
     },
     {
-      "id": "6865cdcb-25c1-4da8-83f4-072eefe98aca",
+      "id": "4e9c930a-2c2b-42be-b7d9-9baf78a4f22c",
       "source": "b14",
       "target": "b15",
       "sourceTerminal": "OUT",
@@ -619,7 +627,7 @@
       "debugY": 0.0
     },
     {
-      "id": "ba0b9de5-a7d1-4ddd-9d24-22d81d1b0bd6",
+      "id": "daa6c0d9-3e1b-4d91-b976-64c8eda59979",
       "source": "b15",
       "target": "b16",
       "sourceTerminal": "OUT",
@@ -629,7 +637,7 @@
       "debugY": 0.0
     },
     {
-      "id": "cec917ee-7a5c-4b3a-8f8e-5940cd162784",
+      "id": "8e02a322-e7e6-4354-ab9e-e03d8e5ece54",
       "source": "b16",
       "target": "b17",
       "sourceTerminal": "MATCH",
@@ -639,7 +647,7 @@
       "debugY": 0.0
     },
     {
-      "id": "e163195c-936d-4b3e-b509-261de40baafa",
+      "id": "0a2d279e-e0b1-4784-906d-61edd418c324",
       "source": "b17",
       "target": "b18",
       "sourceTerminal": "RESPONSE",
@@ -649,7 +657,7 @@
       "debugY": 0.0
     },
     {
-      "id": "f1f612c9-4a4e-41ce-b93e-5c9b6572d077",
+      "id": "0ff7f64c-9d1d-4dc2-b4ad-5a8d470920af",
       "source": "b18",
       "target": "b19",
       "sourceTerminal": "OUT",
